@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMeta, websiteLd } from "@/lib/seo";
 import Link from "next/link";
 import {
   getChurchData,
@@ -13,6 +15,14 @@ import CountUp from "@/components/CountUp";
 import Lightbox from "@/components/Lightbox";
 import MagneticLink from "@/components/MagneticLink";
 
+export const metadata: Metadata = pageMeta({
+  title: "Deeper Life Bible Church, Columbia MD",
+  absoluteTitle: true,
+  description:
+    "A Bible church in Columbia, Maryland welcoming all nations for Christ-centered worship and undiluted Bible teaching. Sunday worship at 9:30 AM.",
+  path: "/",
+});
+
 // Re-render hourly so the featured event moves on once it has ended.
 export const revalidate = 3600;
 
@@ -25,6 +35,10 @@ export default async function Home() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
       <Hero name={CHURCH.name} tagline={CHURCH.tagline} />
 
       {/* Welcome */}

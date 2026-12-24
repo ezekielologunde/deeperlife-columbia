@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, eventsLd } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getChurchData } from "@/lib/data";
@@ -6,11 +7,12 @@ import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import Lightbox from "@/components/Lightbox";
 
-export const metadata: Metadata = {
-  title: "Events",
+export const metadata: Metadata = pageMeta({
+  title: "Church Events",
   description:
-    "Upcoming programs, conventions, and events at Deeper Life Bible Church, a Bible church in Columbia, Maryland.",
-};
+    "Upcoming programs, conventions, and events at Deeper Life Bible Church, a Bible church in Columbia, Maryland. See dates, times, and venues.",
+  path: "/events",
+});
 
 const GLOBAL_PROGRAMS = [
   {
@@ -39,9 +41,18 @@ export const revalidate = 3600;
 export default async function EventsPage() {
   const CHURCH = await getChurchData();
 
+  const eventsJsonLd = eventsLd(CHURCH);
+
   return (
     <>
+      {eventsJsonLd.length > 0 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsJsonLd) }}
+        />
+      )}
       <PageHero
+        path="/events"
         title="Upcoming Program"
         subtitle="Join us for these special citywide and global gatherings."
       />

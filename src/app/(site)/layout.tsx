@@ -18,8 +18,10 @@ export default async function SiteLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Church",
+    "@id": `${SITE_URL}/#church`,
     name: CHURCH.name,
     alternateName: "DCLM Columbia",
+    ...(CHURCH.tagline ? { slogan: CHURCH.tagline } : {}),
     description: CHURCH.description[0] ?? undefined,
     url: SITE_URL,
     logo: `${SITE_URL}/images/logo.jpg`,
@@ -57,41 +59,6 @@ export default async function SiteLayout({
         "A Nigerian-founded, multinational holiness Christian denomination headquartered in Lagos, Nigeria, with branches across Africa, Europe, Asia, and the Americas.",
       url: "https://dclm.org/",
     },
-    event: CHURCH.upcomingEvents
-      .filter((e) => e.startDatetime)
-      .slice(0, 3)
-      .map((e) => ({
-        "@type": "Event",
-        name: e.title,
-        startDate: e.startDatetime,
-        ...(e.endDatetime ? { endDate: e.endDatetime } : {}),
-        description: e.subtitle || CHURCH.description[0] || undefined,
-        image: e.flyer
-          ? e.flyer.startsWith("/")
-            ? `${SITE_URL}${e.flyer}`
-            : e.flyer
-          : `${SITE_URL}/images/gallery/congregation-wide.jpg`,
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        eventStatus: "https://schema.org/EventScheduled",
-        performer: {
-          "@type": "PerformingGroup",
-          name: CHURCH.name,
-        },
-        location: {
-          "@type": "Place",
-          name: e.venue || CHURCH.name,
-          address:
-            e.venue ||
-            `${CHURCH.address.line1}, ${CHURCH.address.line2} ${CHURCH.address.line3}`,
-        },
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: SITE_URL,
-        },
-      })),
   };
 
   return (

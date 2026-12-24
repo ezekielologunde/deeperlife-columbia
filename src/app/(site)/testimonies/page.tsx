@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getTestimonies } from "@/lib/data";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 import TestimonyForm from "@/components/TestimonyForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Testimonies",
-  description: "Stories of what God has done in the lives of our members.",
-};
+  description:
+    "Read testimonies of what God has done in the lives of members of Deeper Life Bible Church in Columbia, Maryland. Stories of His faithfulness and grace.",
+  path: "/testimonies",
+});
 
 export default async function TestimoniesPage() {
   const testimonies = await getTestimonies();
@@ -15,6 +18,7 @@ export default async function TestimoniesPage() {
   return (
     <>
       <PageHero
+        path="/testimonies"
         title="Testimonies"
         subtitle="Stories of God's faithfulness from our church family."
       />

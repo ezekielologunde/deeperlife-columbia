@@ -54,7 +54,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticRoutes = ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
-    lastModified: new Date(),
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -68,7 +67,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const ministryRoutes = ministryRows.map((m) => ({
     url: `${BASE_URL}/ministries/${m.slug}`,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.5,
   }));
@@ -83,7 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((d) => devotionalCategoryPath[d.category])
     .map((d) => ({
       url: `${BASE_URL}${devotionalCategoryPath[d.category]}/${d.date}`,
-      lastModified: new Date(),
+      lastModified: new Date(`${d.date}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.4,
     }));
@@ -95,3 +93,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...devotionalRoutes,
   ];
 }
+
+export const dynamic = "force-dynamic";

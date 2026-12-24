@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { getGalleryImages } from "@/lib/data";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 import Lightbox from "@/components/Lightbox";
 
-export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Moments from worship, fellowship, and life together as a church family.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Photo Gallery",
+  description:
+    "Photos of worship, fellowship, and life together at Deeper Life Bible Church, a Bible church family in Columbia, Maryland. Browse recent moments.",
+  path: "/gallery",
+});
 
 export default async function GalleryPage() {
   const images = await getGalleryImages();
@@ -16,6 +19,7 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHero
+        path="/gallery"
         title="Gallery"
         subtitle="Moments from worship, fellowship, and life together as a church family."
       />

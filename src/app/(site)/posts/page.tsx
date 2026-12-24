@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Image from "next/image";
 import { desc, eq } from "drizzle-orm";
@@ -8,10 +9,12 @@ import Reveal from "@/components/Reveal";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
-  title: "Posts",
-  description: "News, announcements, and messages from the church.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "News and Messages",
+  description:
+    "News, announcements, and messages from Deeper Life Bible Church, a Bible church in Columbia, Maryland. Read the latest posts from our church family.",
+  path: "/posts",
+});
 
 export default async function PostsPage() {
   const posts = await db
@@ -23,6 +26,7 @@ export default async function PostsPage() {
   return (
     <>
       <PageHero
+        path="/posts"
         title="Posts"
         subtitle="News, announcements, and messages from the church."
       />

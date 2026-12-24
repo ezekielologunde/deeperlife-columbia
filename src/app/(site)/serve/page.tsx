@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getMinistriesData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Serve",
-  description: "Find your place to volunteer and serve at Deeper Life Bible Church Columbia.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Serve and Volunteer",
+  description:
+    "Find your place to volunteer and serve at Deeper Life Bible Church Columbia. Use your gifts, grow in community, and help build up the church family.",
+  path: "/serve",
+});
 
 const WAYS_TO_SERVE = [
   {
@@ -31,6 +34,7 @@ export default async function ServePage() {
   return (
     <>
       <PageHero
+        path="/serve"
         title="Serve With Us"
         subtitle="There's a place for your gifts here. Find where you fit and get plugged in."
       />

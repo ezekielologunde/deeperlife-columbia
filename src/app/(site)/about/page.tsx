@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, clip, describe } from "@/lib/seo";
 import Image from "next/image";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
@@ -16,13 +17,12 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-export async function generateMetadata(): Promise<Metadata> {
-  const CHURCH = await getChurchData();
-  return {
-    title: "About Us | Bible Church in Columbia, MD",
-    description: CHURCH.description[0],
-  };
-}
+export const metadata: Metadata = pageMeta({
+  title: "About Our Church",
+  description:
+    "Learn the story, mission, and leadership of Deeper Life Bible Church in Columbia, Maryland, part of Deeper Christian Life Ministry, led by Pastor Ahmed J. Adeyemi.",
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const CHURCH = await getChurchData();
@@ -30,6 +30,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
+        path="/about"
         title="About Our Church"
         subtitle="Get to know our story, our beliefs, and our pastor."
       />

@@ -10,6 +10,7 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: "https://deeperlifecolumbia.org/sitemap.xml",
-    host: "https://deeperlifecolumbia.org",
   };
 }
+
+export const dynamic = "force-dynamic";

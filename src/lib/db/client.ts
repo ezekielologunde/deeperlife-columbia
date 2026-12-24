@@ -1,21 +1,8 @@
-import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+import { neon } from "@neondatabase/serverless";
+import { drizzle } from "drizzle-orm/neon-http";
 import * as schema from "./schema";
 
-declare global {
-  var __dbClient: postgres.Sql | undefined;
-}
-
-// Reuse the connection across hot reloads in dev instead of opening a new
-// pool on every module reload. `prepare: false` because DATABASE_URL is
-// expected to be Neon's pooled (PgBouncer transaction-mode) connection
-// string, which doesn't support session-level prepared statements.
-const client =
-  global.__dbClient ??
-  postgres(process.env.DATABASE_URL!, { max: 10, prepare: false });
-
-if (process.env.NODE_ENV !== "production") {
-  global.__dbClient = client;
-}
-
-export const db = drizzle(client, { schema });
+// Cloudflare port: Workers cannot reuse a TCP connection pool across requests
+// (the runtime reports "code had hung"). Neon's HTTP driver sends each query as
+// a stateless fetch, so there is nothing to share. No transactions are used.
+export const db = drizzle(neon(process.env.DATABASE_URL!), { schema });

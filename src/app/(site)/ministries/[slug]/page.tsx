@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, clip, describe } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { getMinistryBySlug } from "@/lib/data";
@@ -14,10 +15,11 @@ export async function generateMetadata({
   const { slug } = await params;
   const ministry = await getMinistryBySlug(slug);
   if (!ministry) notFound();
-  return {
-    title: ministry.title,
-    description: ministry.desc,
-  };
+  return pageMeta({
+    title: clip(ministry.title, 35),
+    description: describe(ministry.desc),
+    path: `/ministries/${slug}`,
+  });
 }
 
 export default async function MinistryDetailPage({
@@ -32,7 +34,12 @@ export default async function MinistryDetailPage({
 
   return (
     <>
-      <PageHero title={ministry.title} subtitle={ministry.desc} />
+      <PageHero
+        title={ministry.title}
+        subtitle={ministry.desc}
+        path={`/ministries/${slug}`}
+        crumb={ministry.title}
+      />
 
       <section className="bg-white">
         <div className="mx-auto grid max-w-5xl gap-10 px-6 py-20 lg:grid-cols-2 lg:items-center">

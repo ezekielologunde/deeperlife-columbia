@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Prayer Request",
   description:
-    "Share a prayer request with Deeper Life Bible Church in Columbia, Maryland. Our prayer team will stand with you in faith.",
-};
+    "Share a prayer request with Deeper Life Bible Church in Columbia, Maryland. Our prayer team will stand with you in faith. You do not carry it alone.",
+  path: "/prayer",
+});
 
 export default function PrayerPage() {
   return (
     <>
       <PageHero
+        path="/prayer"
         title="Prayer Request"
         subtitle="You don't have to carry it alone. Tell us how we can pray with you."
       />

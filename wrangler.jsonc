@@ -1,0 +1,13 @@
+{
+  "name": "deeperlife-columbia",
+  "main": "worker-entry.ts",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "routes": [{ "pattern": "deeperlifecolumbia.org", "custom_domain": true }],
+  "preview_urls": false,
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "deeperlife-columbia" }],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "30f3cbd7e28547fb8316182c1ab7889e" }],
+  "triggers": { "crons": ["0 10 * * *"] }
+}

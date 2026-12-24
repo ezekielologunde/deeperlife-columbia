@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getDevotionalArchive } from "@/lib/data";
 import PageHero from "@/components/PageHero";
 import DevotionalArchiveList from "@/components/DevotionalArchiveList";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Youth Devotional Archive",
-  description: "Browse past Higher Everyday youth devotionals.",
-};
+  description:
+    "Browse past Higher Everyday youth devotionals from Deeper Christian Life Ministry. Revisit earlier teachings for young people.",
+  path: "/devotional/youth/archive",
+});
 
 export default async function YouthDevotionalArchivePage() {
   const entries = await getDevotionalArchive("Youth");
@@ -14,6 +17,7 @@ export default async function YouthDevotionalArchivePage() {
   return (
     <>
       <PageHero
+        path="/devotional/youth/archive"
         title="Youth Devotional Archive"
         subtitle="Browse past Higher Everyday devotionals."
       />
