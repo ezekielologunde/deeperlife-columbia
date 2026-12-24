@@ -2,7 +2,7 @@
 project: deeperlife-columbia
 type: features
 status: active
-last_updated: 2026-11-03
+last_updated: 2026-12-23
 tags: [project/deeperlife-columbia]
 ---
 
@@ -26,6 +26,10 @@ tags: [project/deeperlife-columbia]
 - Contact form (with honeypot spam protection) and newsletter signup
 - SEO: `robots.ts`, `sitemap.ts`, Google Search Console verification file, Google Analytics
 - UX polish: page transitions, scroll progress bar, smooth scroll (Lenis), reveal/stagger animations (Framer Motion), skip link for accessibility, magnetic link hover effect, count-up numbers
+
+- Visit form ("Tell us you're coming") at the top of `/contact`, stored in `messages` with category `visit`.
+
+- Form entries (message, visit, RSVP, testimony, newsletter sign-up) are emailed to the church inbox. Delivery is best effort; the admin area stays the record.
 
 ## Admin CMS (implemented)
 

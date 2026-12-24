@@ -23,7 +23,7 @@ None. The database is Neon Postgres reached only from the server with a single c
 ## Bot/spam mitigation
 
 - Honeypot field (`src/components/HoneypotField.tsx`) on public forms (contact, likely newsletter/testimony/RSVP too) — a hidden `website` field that real users never fill; any non-empty value on submit is treated as a bot and silently no-ops (returns success without writing).
-- No CAPTCHA, no rate limiting visible in the Server Actions.
+- Public forms have a honeypot, a per-visitor rate limit (10 a minute, approximate) and a daily cap on form emails. There is no CAPTCHA.
 
 ## Secrets / env vars
 

@@ -7,7 +7,7 @@ export default async function Footer() {
   const CHURCH = await getChurchData();
 
   return (
-    <footer className="border-t border-white/10 bg-navy text-indigo-100">
+    <footer className="border-t border-slate-200 bg-indigo-950 text-indigo-100">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Logo variant="light" />
@@ -19,7 +19,7 @@ export default async function Footer() {
               href={CHURCH.internationalSite.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-church-sky hover:text-white"
+              className="text-sm font-medium text-amber-300 hover:text-amber-200"
             >
               {CHURCH.internationalSite.label} →
             </a>
@@ -27,13 +27,13 @@ export default async function Footer() {
               href={CHURCH.regionalSite.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-church-sky hover:text-white"
+              className="text-sm font-medium text-amber-300 hover:text-amber-200"
             >
               {CHURCH.regionalSite.label} →
             </a>
             <Link
               href="/devotional"
-              className="text-sm font-medium text-church-sky hover:text-white"
+              className="text-sm font-medium text-amber-300 hover:text-amber-200"
             >
               DCLM Daily Manna Devotional →
             </Link>
@@ -74,7 +74,7 @@ export default async function Footer() {
             <li>
               <a
                 href={`tel:${CHURCH.phone}`}
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 {CHURCH.phoneDisplay}
               </a>
@@ -82,7 +82,7 @@ export default async function Footer() {
             <li>
               <a
                 href={`mailto:${CHURCH.email}`}
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 {CHURCH.email}
               </a>
@@ -92,7 +92,7 @@ export default async function Footer() {
                 href={CHURCH.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 Facebook
               </a>
@@ -102,7 +102,7 @@ export default async function Footer() {
                 href={CHURCH.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 Instagram
               </a>
@@ -112,7 +112,7 @@ export default async function Footer() {
                 href={CHURCH.app.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 {CHURCH.app.label}
               </a>
@@ -122,7 +122,7 @@ export default async function Footer() {
                 href={CHURCH.webcast.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-church-sky hover:decoration-church-sky"
+                className="underline decoration-indigo-500/60 underline-offset-2 transition-colors hover:text-amber-300 hover:decoration-amber-300"
               >
                 {CHURCH.webcast.label}
               </a>

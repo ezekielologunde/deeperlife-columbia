@@ -5,6 +5,7 @@ import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
+import VisitForm from "@/components/VisitForm";
 
 export const metadata: Metadata = pageMeta({
   title: "Contact and Directions",
@@ -23,6 +24,20 @@ export default async function ContactPage() {
         title="Plan Your Visit"
         subtitle="We'd love to meet you. Reach out with any questions or just stop by this Sunday."
       />
+
+      <section id="visit" className="bg-indigo-50">
+        <div className="mx-auto max-w-2xl px-6 py-16">
+          <h2 className="text-center text-3xl font-bold tracking-tight text-indigo-950">
+            Tell us you&apos;re coming
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-center text-slate-700">
+            You don&apos;t have to, but it helps us get ready to welcome you.
+          </p>
+          <div className="mt-8 rounded-2xl bg-white p-6 sm:p-8">
+            <VisitForm />
+          </div>
+        </div>
+      </section>
 
       <section className="bg-white">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 lg:grid-cols-2">

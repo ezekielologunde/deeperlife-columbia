@@ -8,6 +8,7 @@ const CATEGORY_LABEL: Record<string, string> = {
   general: "General",
   prayer: "Prayer Request",
   other: "Other",
+  visit: "Visit",
 };
 
 export default async function MessagesAdminPage() {
@@ -20,7 +21,7 @@ export default async function MessagesAdminPage() {
     <div className="max-w-3xl">
       <h1 className="text-2xl font-bold text-indigo-950">Messages</h1>
       <p className="mt-1 text-sm text-slate-500">
-        Submissions from the Contact page form.
+        Messages and visit requests from the website.
       </p>
 
       <div className="mt-6 space-y-3">
@@ -53,7 +54,7 @@ export default async function MessagesAdminPage() {
               </a>
               {m.phone && <> · {m.phone}</>}
             </p>
-            <p className="mt-3 text-sm leading-6 text-slate-700">{m.body}</p>
+            <p className="mt-3 whitespace-pre-line break-words text-sm leading-6 text-slate-700">{m.body}</p>
             <div className="mt-4 flex gap-3 text-sm">
               {!m.is_read && (
                 <form action={markRead}>

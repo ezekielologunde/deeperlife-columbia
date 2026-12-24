@@ -120,7 +120,7 @@ export default async function WhatToExpectPage() {
           <Reveal>
             <div className="mt-12 text-center">
               <a
-                href="/contact"
+                href="/contact#visit"
                 className="inline-block rounded-full bg-indigo-900 px-8 py-3 text-sm font-semibold text-white transition-all hover:scale-105 hover:bg-indigo-800"
               >
                 Plan Your Visit
