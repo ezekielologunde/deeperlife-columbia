@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import ContactForm from "@/components/ContactForm";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Bible Church in Columbia, MD",
+export const metadata: Metadata = pageMeta({
+  title: "Contact and Directions",
   description:
     "Address, phone, email, and directions to Deeper Life Bible Church, a Bible church in Columbia, Maryland (Howard County) at 6031 Tamar Dr.",
-};
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const CHURCH = await getChurchData();
@@ -17,6 +19,7 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
+        path="/contact"
         title="Plan Your Visit"
         subtitle="We'd love to meet you. Reach out with any questions or just stop by this Sunday."
       />

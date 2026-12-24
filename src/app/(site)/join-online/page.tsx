@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
-  title: "Join Online",
-  description: "Join our midweek meetings on Zoom.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Join Online on Zoom",
+  description:
+    "Join the midweek meetings of Deeper Life Bible Church Columbia on Zoom, including Monday Bible Study and Friday Revival Hour. Get the link and times.",
+  path: "/join-online",
+});
 
 export default async function JoinOnlinePage() {
   const CHURCH = await getChurchData();
@@ -15,6 +18,7 @@ export default async function JoinOnlinePage() {
   return (
     <>
       <PageHero
+        path="/join-online"
         title="Join Us on Zoom"
         subtitle="Monday Bible Study, Friday Revival Hour, and other midweek meetings are held online."
       />

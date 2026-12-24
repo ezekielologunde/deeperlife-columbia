@@ -75,8 +75,8 @@ function NavDropdown({
         aria-expanded={isOpen}
         className={`flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
           active || isOpen
-            ? "bg-white text-indigo-900 shadow-sm"
-            : "text-slate-600 hover:text-indigo-900"
+            ? "bg-white text-navy shadow-sm"
+            : "text-slate-600 hover:text-navy"
         }`}
       >
         {item.label}
@@ -112,7 +112,7 @@ function NavDropdown({
                 key={child.href}
                 href={child.href}
                 onClick={() => setOpenMenu(null)}
-                className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-indigo-50 hover:text-indigo-900"
+                className="block rounded-xl px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-indigo-50 hover:text-navy"
               >
                 {child.label}
               </Link>
@@ -193,8 +193,8 @@ export default function Header() {
                 href={item.href}
                 className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                   pathname === item.href
-                    ? "bg-white text-indigo-900 shadow-sm"
-                    : "text-slate-600 hover:text-indigo-900"
+                    ? "bg-white text-navy shadow-sm"
+                    : "text-slate-600 hover:text-navy"
                 }`}
               >
                 {item.label}
@@ -205,7 +205,7 @@ export default function Header() {
 
         <Link
           href="/contact"
-          className="hidden rounded-full bg-indigo-900 px-5 py-2 text-sm font-semibold text-white transition-all hover:scale-105 hover:bg-indigo-800 lg:inline-block"
+          className="hidden rounded-full bg-church-red px-5 py-2 text-sm font-semibold text-white transition-transform hover:scale-105 lg:inline-block"
         >
           Plan a Visit
         </Link>
@@ -257,7 +257,7 @@ export default function Header() {
                   onClick={() => setOpen(false)}
                   className={`rounded-lg px-3 py-2 text-sm font-medium ${
                     pathname === link.href
-                      ? "bg-indigo-50 font-semibold text-indigo-900"
+                      ? "bg-indigo-50 font-semibold text-navy"
                       : "text-slate-700"
                   }`}
                 >
@@ -267,7 +267,7 @@ export default function Header() {
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-full bg-indigo-900 px-5 py-2 text-center text-sm font-semibold text-white"
+                className="mt-2 rounded-full bg-church-red px-5 py-2 text-center text-sm font-semibold text-white"
               >
                 Plan a Visit
               </Link>

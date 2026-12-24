@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
-  title: "Service Times | Bible Church in Columbia, MD",
+export const metadata: Metadata = pageMeta({
+  title: "Service Times",
   description:
-    "Sunday worship, Bible study, and prayer meeting times at our Bible church in Columbia, Maryland. Everyone is welcome — come as you are.",
-};
+    "Sunday worship, Bible study, and prayer meeting times at Deeper Life Bible Church, our Bible church in Columbia, Maryland. Everyone is welcome.",
+  path: "/services",
+});
 
 export default async function ServicesPage() {
   const CHURCH = await getChurchData();
@@ -17,6 +19,7 @@ export default async function ServicesPage() {
   return (
     <>
       <PageHero
+        path="/services"
         title="Join Us for Worship"
         subtitle="Everyone is welcome — come as you are."
       />

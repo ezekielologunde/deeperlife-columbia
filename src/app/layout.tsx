@@ -16,14 +16,13 @@ const geistMono = Geist_Mono({
 const SITE_URL = "https://deeperlifecolumbia.org";
 
 const SITE_DESCRIPTION =
-  "A Bible church in Columbia, Maryland welcoming all nations for Christ-centered worship, undiluted Bible teaching, and the Gospel of Jesus Christ. Part of Deeper Christian Life Ministry (DCLM), a Nigerian-founded, multinational holiness church with roots in Lagos, Nigeria and branches across Africa, Europe, Asia, and the Americas.";
+  "A Bible church in Columbia, Maryland welcoming all nations for Christ-centered worship and undiluted Bible teaching. Part of Deeper Christian Life Ministry.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Deeper Life Bible Church Columbia, MD | Bible Church for All Nations",
-    template: "%s | Deeper Life Bible Church Columbia",
+    default: "Deeper Life Bible Church, Columbia MD",
+    template: "%s | Deeper Life Columbia",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -43,20 +42,16 @@ export const metadata: Metadata = {
     "DCLM Maryland",
     "Pastor Ahmed J. Adeyemi",
   ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
-    url: SITE_URL,
     siteName: "Deeper Life Bible Church Columbia",
-    title: "Deeper Life Bible Church Columbia, MD | Bible Church for All Nations",
+    title: "Deeper Life Bible Church, Columbia MD",
     description: SITE_DESCRIPTION,
     images: ["/images/gallery/congregation-wide.jpg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deeper Life Bible Church Columbia, MD | Bible Church for All Nations",
+    title: "Deeper Life Bible Church, Columbia MD",
     description: SITE_DESCRIPTION,
     images: ["/images/gallery/congregation-wide.jpg"],
   },
@@ -79,3 +74,6 @@ export default function RootLayout({
     </html>
   );
 }
+
+// Cloudflare port: render on request so the build needs no database connection.
+export const dynamic = "force-dynamic";

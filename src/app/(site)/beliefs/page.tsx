@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Statement of Faith",
-  description: "What we believe, as a Bible-based holiness church.",
-};
+  description:
+    "Read the 22-point statement of faith of Deeper Life Bible Church in Columbia, Maryland: what we believe as a Bible-based holiness church.",
+  path: "/beliefs",
+});
 
 export default async function BeliefsPage() {
   const CHURCH = await getChurchData();
@@ -15,6 +18,7 @@ export default async function BeliefsPage() {
   return (
     <>
       <PageHero
+        path="/beliefs"
         title="Statement of Faith"
         subtitle="What we believe, as members of Deeper Life Bible Church."
       />

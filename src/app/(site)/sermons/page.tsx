@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
-  title: "Sermons",
+export const metadata: Metadata = pageMeta({
+  title: "Recent Sermons",
   description:
-    "Watch and follow the latest Bible-based messages from Deeper Life Bible Church, a Bible church in Columbia, Maryland.",
-};
+    "Watch and follow the latest Bible-based messages from Deeper Life Bible Church, a Bible church in Columbia, Maryland, on YouTube, Facebook, and radio.",
+  path: "/sermons",
+});
 
 export default async function SermonsPage() {
   const CHURCH = await getChurchData();
@@ -16,6 +18,7 @@ export default async function SermonsPage() {
   return (
     <>
       <PageHero
+        path="/sermons"
         title="Recent Sermons"
         subtitle="Watch our latest messages, or catch up on our full sermon archive below."
       />

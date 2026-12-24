@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Steps to Salvation",
-  description: "How to receive Jesus Christ as your personal Lord and Savior.",
-};
+  description:
+    "Learn how to receive Jesus Christ as your personal Lord and Savior. A simple, Bible-based guide to salvation from Deeper Life Bible Church in Columbia, MD.",
+  path: "/salvation",
+});
 
 const STEPS = [
   {
@@ -39,6 +42,7 @@ export default function SalvationPage() {
   return (
     <>
       <PageHero
+        path="/salvation"
         title="Steps to Salvation"
         subtitle="You can know for certain that you have eternal life today."
       />

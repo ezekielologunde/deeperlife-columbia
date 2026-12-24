@@ -11,7 +11,7 @@ export default function NewsletterForm() {
 
   if (state.success) {
     return (
-      <p className="text-sm font-medium text-amber-300">
+      <p className="text-sm font-medium text-church-sky">
         You&apos;re subscribed — thank you!
       </p>
     );
@@ -25,12 +25,12 @@ export default function NewsletterForm() {
         name="email"
         required
         placeholder="Your email"
-        className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm text-white placeholder:text-indigo-300 focus:border-amber-300 focus:outline-none"
+        className="rounded-full border border-white/20 bg-white/5 px-4 py-2 text-sm text-white placeholder:text-indigo-300 focus:border-church-sky focus:outline-none"
       />
       <button
         type="submit"
         disabled={pending}
-        className="rounded-full bg-amber-400 px-5 py-2 text-sm font-semibold text-indigo-950 transition-transform hover:scale-105 disabled:opacity-60"
+        className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-navy transition-transform hover:scale-105 disabled:opacity-60"
       >
         {pending ? "…" : "Subscribe"}
       </button>

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMeta, websiteLd } from "@/lib/seo";
 import Link from "next/link";
 import {
   getChurchData,
@@ -7,11 +9,45 @@ import {
   getGalleryImages,
 } from "@/lib/data";
 import Reveal from "@/components/Reveal";
-import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import Hero from "@/components/Hero";
-import CountUp from "@/components/CountUp";
 import Lightbox from "@/components/Lightbox";
-import MagneticLink from "@/components/MagneticLink";
+import { Inter_Tight } from "next/font/google";
+
+const display = Inter_Tight({ subsets: ["latin"] });
+
+const H2 = "text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl";
+const PAD = "px-5 py-20 sm:px-12 lg:px-18 lg:py-28";
+const BUTTON = "inline-block rounded-full px-7 py-3 font-medium";
+
+const FIRST_VISIT = [
+  ["What happens?", "Prayer, worship in song, and a Bible-based message. Expect a warm atmosphere."],
+  ["What do I wear?", "Come as you are. We care about you being there, not what you have on."],
+  ["What about children?", "Families worship together, and our Children\u2019s Ministry team helps kids feel welcome."],
+  ["Where do I park?", "There is parking at Jeffers Hill Center. A member near the entrance will gladly help."],
+  ["Do I bring anything?", "Just yourself. Bring a Bible if you have one; it isn\u2019t required."],
+];
+
+const BELIEFS = [
+  "The Bible is the inspired, infallible Word of God.",
+  "Salvation is by grace through faith in Jesus Christ.",
+  "A life of holiness and separation unto God.",
+  "The power of prayer and the Holy Spirit.",
+  "The Great Commission: making disciples of all nations.",
+];
+
+const GLOBAL = [
+  ["Global Crusade with Kumuyi", "Worldwide gospel crusades and revival meetings.", "https://gckhq.org/"],
+  ["DCLM events", "Conventions, congresses and special programs from headquarters.", "https://dclm.org/events/"],
+  ["DCLM webcast", "Watch live services and global programs from anywhere.", "https://webcast.dclm.org/"],
+];
+
+export const metadata: Metadata = pageMeta({
+  title: "Deeper Life Bible Church, Columbia MD",
+  absoluteTitle: true,
+  description:
+    "A Bible church in Columbia, Maryland welcoming all nations for Christ-centered worship and undiluted Bible teaching. Sunday worship at 9:30 AM.",
+  path: "/",
+});
 
 // Re-render hourly so the featured event moves on once it has ended.
 export const revalidate = 3600;
@@ -23,450 +59,303 @@ export default async function Home() {
   const devotionalResult = await getTodayDevotional("Adult");
   const galleryImages = (await getGalleryImages()).slice(0, 6);
 
-  return (
-    <div>
-      <Hero name={CHURCH.name} tagline={CHURCH.tagline} />
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    `${CHURCH.address.line1}, ${CHURCH.address.line2} ${CHURCH.address.line3}`,
+  )}`;
+  const soloPhoto =
+    CHURCH.pastorPhoto || CHURCH.leadership.find((l) => l.name === CHURCH.pastor)?.photoUrl;
+  const pastorPhoto = soloPhoto || CHURCH.pastorAndWifePhoto;
+  const pastorAlt = [
+    soloPhoto || !CHURCH.pastor ? CHURCH.pastor : `${CHURCH.pastor} and his wife`,
+    "Senior Pastor",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
-      {/* Welcome */}
-      <section className="bg-gradient-to-br from-amber-50 via-white to-indigo-50">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-28 lg:grid-cols-2 lg:items-center">
-          <Reveal direction="left">
+  return (
+    <div className={`${display.className} text-lg text-navy`}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
+      />
+      <Hero services={CHURCH.services} />
+
+      <section className={`${PAD} grid gap-12 lg:grid-cols-[7fr_5fr] lg:items-center`}>
+        <Reveal>
+          <h2 className={H2}>Welcome home</h2>
+          {CHURCH.description.map((paragraph, i) => (
+            <p key={i} className={`mt-5 max-w-[60ch] ${i === 0 ? "text-xl sm:text-2xl" : ""}`}>
+              {paragraph}
+            </p>
+          ))}
+          <Link href="/about" className="mt-6 inline-block underline underline-offset-4">
+            Our story
+          </Link>
+        </Reveal>
+        {pastorPhoto && (
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+            <Image
+              src={pastorPhoto}
+              alt={pastorAlt}
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover object-[50%_20%]"
+            />
+          </div>
+        )}
+      </section>
+
+      <section className={`${PAD} bg-navy text-white`}>
+        <h2 className={H2}>Join us this week</h2>
+        <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+          {CHURCH.services.map((s) => (
+            <li key={s.name} className="rounded-2xl bg-white p-8 text-navy">
+              <h3 className="text-xl font-semibold">{s.name}</h3>
+              <p className="my-2 text-5xl font-semibold tracking-tight text-church-red">{s.time}</p>
+              <p>{s.mode}</p>
+            </li>
+          ))}
+        </ul>
+        <Link href="/join-online" className="mt-8 inline-block underline underline-offset-4">
+          Join a Zoom meeting
+        </Link>
+      </section>
+
+      <section className={`${PAD} grid gap-12 bg-mist lg:grid-cols-[5fr_7fr]`}>
+        <div className="relative min-h-72 overflow-hidden rounded-2xl">
+          <Image
+            src="/images/gallery/womens-fellowship.jpg"
+            alt="Members standing together in prayer"
+            fill
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            className="object-cover brightness-125"
+          />
+        </div>
+        <div>
+          <h2 className={H2}>Your first visit</h2>
+          <dl className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+            {FIRST_VISIT.map(([q, a]) => (
+              <div key={q}>
+                <dt className="text-xl font-semibold">{q}</dt>
+                <dd className="mt-1">{a}</dd>
+              </div>
+            ))}
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
-                Welcome Home
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-                {CHURCH.name}
-              </h2>
-              <p className="mt-6 text-lg leading-8 text-slate-700">
-                {CHURCH.description[0]}
-              </p>
-              <a
-                href="/about"
-                className="mt-8 inline-block rounded-full bg-indigo-900 px-7 py-3 text-base font-semibold text-white transition-all hover:scale-105 hover:bg-indigo-800"
-              >
-                Learn More About Us
-              </a>
+              <dt className="text-xl font-semibold">Questions?</dt>
+              <dd className="mt-1">
+                Call{" "}
+                <a href={`tel:${CHURCH.phone}`} className="underline underline-offset-4">
+                  {CHURCH.phoneDisplay}
+                </a>{" "}
+                before you come.
+              </dd>
             </div>
-          </Reveal>
-          <Reveal direction="right" delay={0.15}>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-lg">
-              <Lightbox src={CHURCH.pastorAndWifePhoto} alt={CHURCH.pastor}>
+          </dl>
+        </div>
+      </section>
+
+      <section className={`${PAD} grid gap-12 lg:grid-cols-2`}>
+        <h2 className={H2}>What we believe</h2>
+        <div>
+          <ul className="grid gap-4">
+            {BELIEFS.map((belief) => (
+              <li key={belief} className="rounded-2xl bg-mist px-6 py-5 text-xl">
+                {belief}
+              </li>
+            ))}
+          </ul>
+          <Link href="/beliefs" className="mt-6 inline-block underline underline-offset-4">
+            Statement of faith
+          </Link>
+        </div>
+      </section>
+
+      {MINISTRIES.length > 0 && (
+        <section className={`${PAD} bg-mist`}>
+          <h2 className={H2}>A place for everyone</h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {MINISTRIES.map((m) => (
+              <li key={m.slug}>
+                <Link href={`/ministries/${m.slug}`} className="block h-full rounded-2xl bg-white p-8">
+                  <h3 className="text-xl font-semibold text-church-red">{m.title}</h3>
+                  <p className="mt-2">{m.desc}</p>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {CHURCH.leadership.length > 0 && (
+        <section className={PAD}>
+          <h2 className={H2}>Our leaders</h2>
+          <ul className="mt-10 grid gap-6 sm:grid-cols-3">
+            {CHURCH.leadership.map((l) => (
+              <li key={l.name}>
+                <div className="relative aspect-square max-w-[15rem] overflow-hidden rounded-2xl bg-mist">
+                  {l.photoUrl && (
+                    <Image
+                      src={l.photoUrl}
+                      alt={l.name}
+                      fill
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="object-cover object-[50%_15%]"
+                    />
+                  )}
+                </div>
+                <h3 className="mt-4 text-xl font-semibold">{l.name}</h3>
+                <p>{l.title}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {nextEvent && (
+        <section className={`${PAD} bg-mist`}>
+          <h2 className={H2}>Coming up</h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
+            {nextEvent.flyer && (
+              <Lightbox src={nextEvent.flyer} alt={nextEvent.title}>
                 <Image
-                  src={CHURCH.pastorAndWifePhoto}
-                  alt={CHURCH.pastor}
+                  src={nextEvent.flyer}
+                  alt={nextEvent.title}
                   width={900}
-                  height={700}
-                  className="h-auto w-full object-cover"
+                  height={1200}
+                  className="h-auto w-full rounded-2xl"
                 />
               </Lightbox>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Service Times */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-          <Reveal>
-            <h2 className="text-center text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-              Join Us for Worship
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-lg text-slate-600">
-              Everyone is welcome — come as you are.
-            </p>
-          </Reveal>
-          <StaggerGrid className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {CHURCH.services.map((s) => (
-              <StaggerItem key={s.name}>
-                <div className="h-full rounded-2xl border border-slate-200 p-7 text-center shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
-                    {s.name}
-                  </p>
-                  <p className="mt-3 text-xl font-bold text-indigo-950">
-                    {s.time}
-                  </p>
-                  <span
-                    className={`mt-3 inline-block rounded-full px-3 py-1 text-xs font-semibold ${
-                      s.mode === "In Person"
-                        ? "bg-emerald-100 text-emerald-800"
-                        : "bg-indigo-100 text-indigo-800"
-                    }`}
-                  >
-                    {s.mode}
-                  </span>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-          <div className="mt-10 text-center">
-            <a
-              href="/join-online"
-              className="text-sm font-semibold text-indigo-700 hover:text-indigo-900"
-            >
-              Zoom-only meetings? Join online →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Today's Devotional */}
-      {devotionalResult && (
-        <section className="bg-indigo-950 text-white">
-          <div className="mx-auto max-w-3xl px-6 py-20 text-center sm:py-24">
-            <Reveal>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">
-                Today&apos;s Word
-              </p>
-              <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                {devotionalResult.devotional.title}
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl italic leading-7 text-indigo-100">
-                {devotionalResult.devotional.keyVerse.split("\n")[0]}
-              </p>
-              <Link
-                href="/devotional"
-                className="mt-7 inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-indigo-900 transition-all hover:scale-105 hover:bg-indigo-100"
-              >
-                Read Today&apos;s Devotional →
-              </Link>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      {/* Global Reach */}
-      <section className="bg-gradient-to-br from-indigo-950 via-indigo-900 to-indigo-950 text-white">
-        <div className="mx-auto max-w-6xl px-6 py-24 text-center sm:py-28">
-          <Reveal>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-200">
-              Part of a Global Family
-            </p>
-            <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">
-              One Ministry, Reaching the Whole World
-            </h2>
-            <p className="mx-auto mt-5 max-w-2xl text-lg text-indigo-100">
-              {CHURCH.history}
-            </p>
-          </Reveal>
-          <StaggerGrid className="mx-auto mt-14 grid max-w-4xl gap-6 sm:grid-cols-3">
-            <StaggerItem>
-              <div className="rounded-2xl bg-white/10 p-7 backdrop-blur transition-transform duration-300 hover:-translate-y-1">
-                <CountUp
-                  value={1973}
-                  className="text-4xl font-extrabold text-amber-300"
-                />
-                <p className="mt-3 text-sm text-indigo-100">
-                  Founded in Lagos, Nigeria — starting with just 15 members
-                </p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="rounded-2xl bg-white/10 p-7 backdrop-blur transition-transform duration-300 hover:-translate-y-1">
-                <CountUp
-                  value={90}
-                  suffix="+"
-                  className="text-4xl font-extrabold text-amber-300"
-                />
-                <p className="mt-3 text-sm text-indigo-100">
-                  Branches across the United States, including here in
-                  Columbia
-                </p>
-              </div>
-            </StaggerItem>
-            <StaggerItem>
-              <div className="rounded-2xl bg-white/10 p-7 backdrop-blur transition-transform duration-300 hover:-translate-y-1">
-                <CountUp
-                  value={4}
-                  className="text-4xl font-extrabold text-amber-300"
-                />
-                <p className="mt-3 text-sm text-indigo-100">
-                  Continents reached — Africa, Europe, Asia, and the Americas
-                </p>
-              </div>
-            </StaggerItem>
-          </StaggerGrid>
-        </div>
-      </section>
-
-      {/* Upcoming Events: the next event gets the large card, the rest are smaller */}
-      {nextEvent && (
-        <section className="bg-gradient-to-br from-amber-50 via-white to-indigo-50">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-            <Reveal>
-              <p className="text-center text-sm font-semibold uppercase tracking-wide text-indigo-700">
-                Coming Up Next
-              </p>
-              <h2 className="mt-2 text-center text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-                Upcoming Events
-              </h2>
-            </Reveal>
-
-            <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:items-center">
-              <Reveal direction="left">
-                {nextEvent.flyer && (
-                  <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-xl">
-                    <Lightbox src={nextEvent.flyer} alt={nextEvent.title}>
-                      <Image
-                        src={nextEvent.flyer}
-                        alt={nextEvent.title}
-                        width={900}
-                        height={1200}
-                        className="h-auto w-full"
-                      />
-                    </Lightbox>
-                  </div>
-                )}
-              </Reveal>
-              <Reveal direction="right" delay={0.15}>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
-                    {[nextEvent.date, nextEvent.time].filter(Boolean).join(" · ")}
-                  </p>
-                  <h3 className="mt-3 text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-                    {nextEvent.title}
-                  </h3>
-                  {nextEvent.subtitle && (
-                    <p className="mt-3 text-lg text-slate-700">
-                      {nextEvent.subtitle}
-                    </p>
-                  )}
-                  {nextEvent.description && (
-                    <p className="mt-4 leading-7 text-slate-600">
-                      {nextEvent.description}
-                    </p>
-                  )}
-                  {nextEvent.venue && (
-                    <p className="mt-4 text-sm font-medium text-slate-600">
-                      {nextEvent.venue}
-                    </p>
-                  )}
-                  <a
-                    href="/events"
-                    className="mt-8 inline-block rounded-full bg-indigo-900 px-7 py-3 text-base font-semibold text-white transition-all hover:scale-105 hover:bg-indigo-800"
-                  >
-                    See Upcoming Program
-                  </a>
-                </div>
-              </Reveal>
-            </div>
-
-            {laterEvents.length > 0 && (
-              <>
-                <h3 className="mt-20 text-center text-xl font-bold text-indigo-950">
-                  Also Coming Up
-                </h3>
-                <StaggerGrid
-                  className={`mx-auto mt-8 grid gap-6 ${
-                    laterEvents.length === 1
-                      ? "max-w-xs"
-                      : "max-w-2xl sm:grid-cols-2"
-                  }`}
-                >
-                  {laterEvents.map((event) => (
-                    <StaggerItem key={event.id}>
-                      <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
-                        {event.flyer && (
-                          <Lightbox src={event.flyer} alt={event.title}>
-                            <Image
-                              src={event.flyer}
-                              alt={event.title}
-                              width={600}
-                              height={800}
-                              className="h-auto w-full"
-                            />
-                          </Lightbox>
-                        )}
-                        <div className="p-5">
-                          <p className="text-xs font-semibold uppercase tracking-wide text-indigo-700">
-                            {event.date}
-                          </p>
-                          <h4 className="mt-1 text-lg font-bold text-indigo-950">
-                            {event.title}
-                          </h4>
-                          {event.subtitle && (
-                            <p className="mt-1 text-sm text-slate-600">
-                              {event.subtitle}
-                            </p>
-                          )}
-                          {event.description && (
-                            <p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">
-                              {event.description}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </StaggerItem>
-                  ))}
-                </StaggerGrid>
-              </>
             )}
-          </div>
-        </section>
-      )}
-
-      {/* Ministries */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-          <Reveal>
-            <h2 className="text-center text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-              Ministries
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-center text-lg text-slate-600">
-              There&apos;s a place for everyone to grow and serve.
-            </p>
-          </Reveal>
-          <StaggerGrid className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {MINISTRIES.slice(0, 3).map((m) => (
-              <StaggerItem key={m.title}>
-                <div className="group h-full overflow-hidden rounded-2xl border border-slate-200 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                  <div className="relative h-40 w-full overflow-hidden">
-                    {m.image ? (
-                      <Image
-                        src={m.image}
-                        alt={m.title}
-                        fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-100 to-amber-50">
-                        <span className="text-4xl font-bold text-indigo-200">
-                          {m.title[0]}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-7">
-                    <h3 className="text-xl font-bold text-indigo-950">
-                      {m.title}
-                    </h3>
-                    <p className="mt-2 leading-6 text-slate-600">{m.desc}</p>
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
-          <div className="mt-10 text-center">
-            <a
-              href="/ministries"
-              className="text-sm font-semibold text-indigo-700 hover:text-indigo-900"
-            >
-              See all ministries →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Gallery */}
-      {galleryImages.length > 0 && (
-        <section className="bg-indigo-50">
-          <div className="mx-auto max-w-6xl px-6 py-24 sm:py-28">
-            <Reveal>
-              <h2 className="text-center text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-                Life at Deeper Life
-              </h2>
-              <p className="mx-auto mt-4 max-w-xl text-center text-lg text-slate-600">
-                Moments from worship, fellowship, and life together as a
-                church family.
+            <div>
+              <p className="font-medium text-church-red">
+                {[nextEvent.date, nextEvent.time].filter(Boolean).join(" \u00b7 ")}
               </p>
-            </Reveal>
-            <StaggerGrid className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-              {galleryImages.map((img) => (
-                <StaggerItem key={img.id}>
-                  <div className="group overflow-hidden rounded-xl">
-                    <div className="relative aspect-square w-full overflow-hidden bg-slate-100">
-                      <Lightbox src={img.url} alt={img.caption ?? "Church gallery photo"}>
-                        <Image
-                          src={img.url}
-                          alt={img.caption ?? "Church gallery photo"}
-                          fill
-                          className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      </Lightbox>
-                    </div>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerGrid>
-            <div className="mt-10 text-center">
-              <Link
-                href="/gallery"
-                className="text-sm font-semibold text-indigo-700 hover:text-indigo-900"
-              >
-                See full gallery →
+              <h3 className="mt-2 text-3xl font-semibold">{nextEvent.title}</h3>
+              {nextEvent.subtitle && <p className="mt-3 text-xl">{nextEvent.subtitle}</p>}
+              {nextEvent.description && <p className="mt-4">{nextEvent.description}</p>}
+              {nextEvent.venue && <p className="mt-4">{nextEvent.venue}</p>}
+              <Link href="/events" className={`${BUTTON} mt-8 bg-church-red text-white`}>
+                See all events
               </Link>
             </div>
           </div>
+          {laterEvents.length > 0 && (
+            <ul className="mt-12 grid gap-6 sm:grid-cols-2">
+              {laterEvents.map((event) => (
+                <li key={event.id} className="rounded-2xl bg-white p-8">
+                  <p className="font-medium text-church-red">{event.date}</p>
+                  <h3 className="mt-1 text-xl font-semibold">{event.title}</h3>
+                  {event.subtitle && <p className="mt-1">{event.subtitle}</p>}
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 
-      {/* Give */}
-      <section className="bg-gradient-to-br from-amber-50 to-white">
-        <div className="mx-auto max-w-3xl px-6 py-24 text-center sm:py-28">
-          <Reveal>
-            <h2 className="text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-              Tithes &amp; Offerings
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg text-slate-600">
-              &ldquo;Bring ye all the tithes into the storehouse&rdquo; —
-              Malachi 3:10. Thank you for sowing into the work of God through
-              this ministry.
+      {devotionalResult && (
+        <section className="relative flex min-h-[520px] items-end overflow-hidden text-white">
+          <Image
+            src="/images/gallery/prayer.jpg"
+            alt="Members in prayer"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/20" />
+          <div className="relative px-5 py-12 sm:px-12 lg:px-18">
+            <p className="font-medium">Today&rsquo;s word</p>
+            <h2 className={`${H2} mt-2`}>{devotionalResult.devotional.title}</h2>
+            <p className="mt-4 max-w-[50ch] text-xl">
+              {devotionalResult.devotional.keyVerse.split("\n")[0]}
             </p>
-            <div className="mt-8">
-              <MagneticLink
-                href="/give"
-                className="inline-block rounded-full bg-indigo-900 px-8 py-3 text-base font-semibold text-white transition-colors hover:bg-indigo-800"
-              >
-                Give Now
-              </MagneticLink>
-            </div>
-          </Reveal>
-        </div>
-      </section>
+            <Link href="/devotional" className={`${BUTTON} mt-6 bg-white text-navy`}>
+              Read the devotional
+            </Link>
+          </div>
+        </section>
+      )}
 
-      {/* Visit */}
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-28 lg:grid-cols-2 lg:items-center">
-          <Reveal direction="left">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">
-                Plan Your Visit
-              </p>
-              <h2 className="mt-3 text-3xl font-bold tracking-tight text-indigo-950 sm:text-4xl">
-                We&apos;d Love to Meet You
-              </h2>
-              <p className="mt-5 text-lg leading-8 text-slate-700">
-                {CHURCH.address.line1}, {CHURCH.address.line2}{" "}
-                {CHURCH.address.line3}
-              </p>
-              <p className="mt-2 text-lg leading-8 text-slate-700">
-                <a href={`tel:${CHURCH.phone}`}>{CHURCH.phoneDisplay}</a>
-                {" · "}
-                <a href={`mailto:${CHURCH.email}`}>{CHURCH.email}</a>
-              </p>
+      <section className={`${PAD} bg-navy text-white`}>
+        <h2 className={H2}>One family worldwide</h2>
+        <p className="mt-5 max-w-[65ch]">{CHURCH.history}</p>
+        <ul className="mt-10 grid gap-6 lg:grid-cols-3">
+          {GLOBAL.map(([title, text, href]) => (
+            <li key={href}>
               <a
-                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                  `${CHURCH.address.line1}, ${CHURCH.address.line2} ${CHURCH.address.line3}`,
-                )}`}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-block rounded-full bg-indigo-900 px-7 py-3 text-base font-semibold text-white transition-all hover:scale-105 hover:bg-indigo-800"
+                className="block h-full rounded-2xl bg-white p-8 text-navy"
               >
-                Get Directions
+                <h3 className="text-xl font-semibold">{title}</h3>
+                <p className="mt-2">{text}</p>
               </a>
-            </div>
-          </Reveal>
-          <Reveal direction="right" delay={0.15}>
-            <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-              <iframe
-                title="Church location map"
-                src="https://www.google.com/maps?q=6031+Tamar+Dr,+Columbia,+MD+21045&output=embed"
-                className="h-[320px] w-full"
-                loading="lazy"
-              />
-            </div>
-          </Reveal>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {galleryImages.length > 0 && (
+        <section className={PAD}>
+          <h2 className={H2}>Life together</h2>
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {galleryImages.map((img) => (
+              <li key={img.id} className="relative aspect-square overflow-hidden rounded-2xl bg-mist has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-amber-500">
+                <Lightbox src={img.url} alt={img.caption ?? "Church gallery photo"}>
+                  <Image
+                    src={img.url}
+                    alt={img.caption ?? "Church gallery photo"}
+                    fill
+                    sizes="(min-width: 1024px) 16vw, 50vw"
+                    className="object-cover"
+                  />
+                </Lightbox>
+              </li>
+            ))}
+          </ul>
+          <Link href="/gallery" className="mt-8 inline-block underline underline-offset-4">
+            See full gallery
+          </Link>
+        </section>
+      )}
+
+      <section className={`${PAD} bg-church-red text-white`}>
+        <h2 className={H2}>Give</h2>
+        <p className="mt-5 max-w-[50ch]">
+          &ldquo;Bring ye all the tithes into the storehouse.&rdquo; Malachi 3:10
+        </p>
+        <Link href="/give" className={`${BUTTON} mt-6 bg-white text-navy`}>
+          Give online
+        </Link>
+      </section>
+
+      <section className={`${PAD} grid gap-12 lg:grid-cols-2 lg:items-center`}>
+        <div>
+          <h2 className={H2}>We&rsquo;d love to meet you</h2>
+          <p className="mt-6 text-xl">
+            {CHURCH.address.line1}, {CHURCH.address.line2} {CHURCH.address.line3}
+          </p>
+          <p className="mt-2">
+            <a href={`tel:${CHURCH.phone}`}>{CHURCH.phoneDisplay}</a>
+            {" \u00b7 "}
+            <a href={`mailto:${CHURCH.email}`}>{CHURCH.email}</a>
+          </p>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BUTTON} mt-8 bg-church-red text-white`}
+          >
+            Get directions
+          </a>
         </div>
+        <iframe
+          title="Church location map"
+          src="https://www.google.com/maps?q=6031+Tamar+Dr,+Columbia,+MD+21045&output=embed"
+          className="h-[320px] w-full rounded-2xl"
+          loading="lazy"
+        />
       </section>
     </div>
   );

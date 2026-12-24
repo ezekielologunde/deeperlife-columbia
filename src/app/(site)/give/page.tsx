@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import CopyButton from "@/components/CopyButton";
 
-export const metadata: Metadata = {
-  title: "Give",
-  description: "Give your tithes and offerings online via Zelle.",
-};
+export const metadata: Metadata = pageMeta({
+  title: "Give Online",
+  description:
+    "Give your tithes and offerings to Deeper Life Bible Church in Columbia, Maryland online through Zelle. Follow the simple steps to send your gift.",
+  path: "/give",
+});
 
 const STEPS = [
   {
@@ -30,6 +33,7 @@ export default async function GivePage() {
   return (
     <>
       <PageHero
+        path="/give"
         title="Tithes & Offerings"
         subtitle="Thank you for sowing into the work of God through this ministry."
       />

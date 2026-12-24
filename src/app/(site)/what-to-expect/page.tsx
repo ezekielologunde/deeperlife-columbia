@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "What to Expect",
-  description: "New here? Here's what to expect on your first visit.",
-};
+  description:
+    "New to Deeper Life Bible Church in Columbia, Maryland? Learn what to expect on your first visit, from what to wear to programs for children.",
+  path: "/what-to-expect",
+});
 
 const FAQS = [
   {
@@ -42,6 +45,7 @@ export default async function WhatToExpectPage() {
   return (
     <>
       <PageHero
+        path="/what-to-expect"
         title="What to Expect"
         subtitle="New here? Here's everything you need to know before your first visit."
       />

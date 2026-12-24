@@ -8,7 +8,7 @@ type LogoProps = {
 export default function Logo({ variant = "dark", className = "" }: LogoProps) {
   const isDark = variant === "dark";
   const sub = isDark ? "text-slate-500" : "text-indigo-200";
-  const main = isDark ? "text-indigo-950" : "text-white";
+  const main = isDark ? "text-navy" : "text-white";
 
   return (
     <span className={`flex items-center gap-3 ${className}`}>
@@ -30,7 +30,7 @@ export default function Logo({ variant = "dark", className = "" }: LogoProps) {
         </span>
         <span className={`text-lg font-bold tracking-tight ${main}`}>
           Bible Church
-          <span className={isDark ? "text-amber-600" : "text-amber-300"}>
+          <span className={isDark ? "text-church-red" : "text-church-sky"}>
             {" "}
             Columbia
           </span>

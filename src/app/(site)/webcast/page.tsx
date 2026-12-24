@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { getChurchData } from "@/lib/data";
 import Reveal from "@/components/Reveal";
@@ -6,11 +7,12 @@ import PageHero from "@/components/PageHero";
 
 const DCLM_UPLOADS_PLAYLIST_ID = "UU4zsqN5YdXfxkkdVvwNA3JA";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "DCLM Webcast",
   description:
-    "Watch live and recorded programs from Deeper Christian Life Ministry headquarters — global crusades, conventions, and services.",
-};
+    "Watch live and recorded programs from Deeper Christian Life Ministry headquarters, including global crusades, conventions, and church services.",
+  path: "/webcast",
+});
 
 export default async function WebcastPage() {
   const CHURCH = await getChurchData();
@@ -18,6 +20,7 @@ export default async function WebcastPage() {
   return (
     <>
       <PageHero
+        path="/webcast"
         title="DCLM Webcast"
         subtitle="Watch live and recent programs from Deeper Christian Life Ministry headquarters."
       />

@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import PageHero from "@/components/PageHero";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 
-export const metadata: Metadata = {
-  title: "Resources",
+export const metadata: Metadata = pageMeta({
+  title: "Free Christian Resources",
   description:
-    "Free Christian resources from Deeper Christian Life Ministry: Bible studies, devotionals, books, tracts, sermons, webcast, and radio.",
-};
+    "Free Christian resources from Deeper Christian Life Ministry: Bible studies, devotionals, books, tracts, sermons, webcast, and radio for your growth.",
+  path: "/resources",
+});
 
 type Resource = { title: string; desc: string; href: string; external?: boolean };
 
@@ -119,6 +121,7 @@ export default function ResourcesPage() {
   return (
     <>
       <PageHero
+        path="/resources"
         title="Resources"
         subtitle="Free tools to help you grow in the Word, from Deeper Christian Life Ministry."
       />

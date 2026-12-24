@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { getMinistriesData } from "@/lib/data";
 import { StaggerGrid, StaggerItem } from "@/components/StaggerGrid";
 import PageHero from "@/components/PageHero";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Ministries",
   description:
-    "Children's, Youth, Women's, Men's, Choir, and Outreach ministries at Deeper Life Bible Church, a Bible church in Columbia, Maryland. There's a place for everyone to grow and serve.",
-};
+    "Children's, Youth, Women's, Men's, Choir, and Outreach ministries at Deeper Life Bible Church, Columbia, Maryland. Find your place to grow and serve.",
+  path: "/ministries",
+});
 
 export default async function MinistriesPage() {
   const MINISTRIES = await getMinistriesData();
@@ -17,6 +19,7 @@ export default async function MinistriesPage() {
   return (
     <>
       <PageHero
+        path="/ministries"
         title="Ministries"
         subtitle="There's a place for everyone to grow and serve."
       />

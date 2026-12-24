@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta, clip, describe } from "@/lib/seo";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { and, eq } from "drizzle-orm";
@@ -24,10 +25,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getPost(slug);
   if (!post) notFound();
-  return {
-    title: post.title,
-    description: post.excerpt ?? undefined,
-  };
+  return pageMeta({
+    title: clip(post.title, 35),
+    description: describe(post.excerpt ?? post.title, "News and messages from Deeper Life Bible Church, Columbia, Maryland."),
+    path: `/posts/${slug}`,
+    type: "article",
+  });
 }
 
 export default async function PostPage({
@@ -45,6 +48,8 @@ export default async function PostPage({
   return (
     <>
       <PageHero
+        path={`/posts/${slug}`}
+        crumb={post.title}
         title={post.title}
         subtitle={
           post.published_at
