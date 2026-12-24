@@ -13,7 +13,7 @@ export default function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-[60] h-1 origin-left bg-church-red"
+      className="fixed left-0 right-0 top-0 z-[60] h-1 origin-left bg-gradient-to-r from-amber-400 via-indigo-500 to-indigo-700"
     />
   );
 }

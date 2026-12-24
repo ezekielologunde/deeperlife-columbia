@@ -2,7 +2,7 @@
 project: deeperlife-columbia
 type: changelog
 status: active
-last_updated: 2026-10-07
+last_updated: 2026-12-23
 tags: [project/deeperlife-columbia]
 ---
 
@@ -13,6 +13,12 @@ Reconstructed from `git log`. The repository's visible history currently contain
 - **7853c4a** — Fix Events structured data: valid ISO `startDate`, image, description, and offers fields in the Events JSON-LD, improving SEO/rich-result eligibility for event listings.
 
 ## This change
+
+- Form spam protection: honeypot, 10 sends per minute per visitor, 30 emailed entries a day with one pause notice, link spam saved but not emailed.
+
+- Every public form entry is also emailed to the church inbox through the `FORM_MAIL` Cloudflare email binding (`src/lib/mail.ts`). Email Routing and Email Sending are enabled for deeperlifecolumbia.org. See [[Features]].
+
+- Visit form at the top of `/contact`: saved as a `messages` row with category `visit`; shown as "Visit" in admin. See [[Features]].
 
 - Docs: removed the remaining stale Supabase descriptions from [[Architecture]], [[Database]], [[Security]], [[Project]], [[Features]], [[Decisions]] and [[Tasks]]. They now describe Neon/Drizzle, the bcrypt + JWT cookie auth, `requireAdmin()` as the authorization boundary (no RLS), Vercel Blob uploads, and the env vars in `.env.example`. Supabase is mentioned only as migration history. Flagged in [[Security]]: `CRON_SECRET` is only enforced when set.
 
