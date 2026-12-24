@@ -16,8 +16,8 @@ export default function Hero({
     <section className="bg-[#fbf7f0]">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center">
         <div>
-          <h1 className="font-serif text-4xl font-bold leading-[1.08] text-indigo-950 sm:text-6xl">
-            Come worship with us <span className="text-[#e07b12]">this Sunday.</span>
+          <h1 className="font-serif text-4xl font-bold leading-[1.1] text-indigo-950 sm:text-5xl">
+            Come worship with us <span className="text-[#e07b12] sm:block">this Sunday.</span>
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
             Deeper Life Bible Church is a Bible-believing church family in Columbia, Maryland. Come
