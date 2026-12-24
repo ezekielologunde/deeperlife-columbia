@@ -4,7 +4,7 @@ import { formEmail, deliver } from "../src/lib/mail-message.ts";
 
 test("goes to the church and leaves out empty fields", () => {
   const m = formEmail("Visit request", { Name: "Ada", Phone: "", Note: undefined }, "ada@example.org");
-  assert.equal(m.to, "ologundeomotola@gmail.com");
+  assert.equal(m.to, "deepercolumbia@gmail.com");
   assert.match(m.text, /^Visit request\n\nName: Ada\n\n/);
   assert.doesNotMatch(m.text, /Phone/);
   assert.equal(m.replyTo, "ada@example.org");
