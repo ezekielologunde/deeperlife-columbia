@@ -1,57 +1,70 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import NextGathering from "@/components/NextGathering";
 import type { Service } from "@/lib/next-gathering";
 
-export default function Hero({
-  services,
-  venue,
-  directionsUrl,
-}: {
-  services: Service[];
-  venue: string;
-  directionsUrl: string;
-}) {
+const SLIDES = [
+  {
+    src: "/images/gallery/choir-worship.jpg",
+    alt: "Members singing during a service",
+    position: "object-[74%_35%] sm:object-[60%_35%]",
+  },
+  {
+    src: "/images/gallery/welcome.jpg",
+    alt: "A member praying with her Bible",
+    position: "object-[50%_40%] lg:object-[50%_60%]",
+  },
+  {
+    src: "/images/gallery/fellowship.jpg",
+    alt: "A member reading a song sheet",
+    position: "object-[8%_40%] lg:object-[50%_60%]",
+  },
+];
+
+export default function Hero({ services }: { services: Service[] }) {
+  const [paused, setPaused] = useState(false);
+
   return (
-    <section className="bg-[#fbf7f0]">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <div>
-          <h1 className="font-serif text-4xl font-bold leading-[1.1] text-indigo-950 sm:text-5xl">
-            Come worship with us <span className="text-[#e07b12] sm:block">this Sunday.</span>
-          </h1>
-          <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
-            Deeper Life Bible Church is a Bible-believing church family in Columbia, Maryland. Come
-            as you are.
-          </p>
-          <div className="mt-7">
-            <NextGathering services={services} venue={venue} />
+    <section className="relative h-[calc(100svh-4.5rem)] min-h-[600px] overflow-hidden bg-navy text-white">
+      <div className={paused ? "hero-slides hero-paused" : "hero-slides"}>
+        {SLIDES.map((slide, i) => (
+          <div key={slide.src} className="hero-slide">
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              preload={i === 0}
+              sizes="100vw"
+              className={`object-cover ${slide.position}`}
+            />
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href="/what-to-expect"
-              className="rounded-full bg-indigo-900 px-7 py-3 font-semibold text-white hover:bg-indigo-800"
-            >
-              Plan a Visit
-            </Link>
-            <a
-              href={directionsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border-2 border-indigo-950 px-7 py-3 font-semibold text-indigo-950 hover:bg-white"
-            >
-              Get Directions
-            </a>
-          </div>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-b-2xl rounded-t-[7rem] lg:aspect-[4/5] lg:rounded-t-[14rem]">
-          <Image
-            src="/images/gallery/choir-worship.jpg"
-            alt="Members singing during a service"
-            fill
-            priority
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="object-cover object-[62%_40%]"
-          />
+        ))}
+      </div>
+      {/* Keeps the white text readable over any photo. */}
+      <div className="absolute inset-x-0 bottom-0 top-0 bg-gradient-to-t from-black/90 via-black/65 to-transparent lg:top-[25%] lg:from-black/85 lg:via-black/55" />
+
+      <button
+        type="button"
+        onClick={() => setPaused((v) => !v)}
+        className="hero-pause absolute right-4 top-4 rounded-full bg-black/60 px-4 py-2 text-sm font-medium"
+      >
+        {paused ? "Play photos" : "Pause photos"}
+      </button>
+
+      <div className="absolute inset-x-0 bottom-0 flex flex-col gap-5 px-5 pb-5 sm:px-12 sm:pb-10 lg:flex-row lg:items-end lg:justify-between lg:px-18">
+        <NextGathering services={services} />
+        <div className="shrink-0 rounded-2xl bg-white p-5 text-navy sm:p-7 lg:w-[22rem]">
+          <h2 className="text-xl font-semibold">New here?</h2>
+          <p className="mt-2 hidden sm:block">Come as you are. Families worship together.</p>
+          <Link
+            href="/what-to-expect"
+            className="mt-4 inline-block rounded-full bg-church-red px-6 py-3 font-medium text-white"
+          >
+            What to expect
+          </Link>
         </div>
       </div>
     </section>
