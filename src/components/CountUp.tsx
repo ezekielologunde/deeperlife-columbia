@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useMotionValue, useSpring } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 
 export default function CountUp({
   value,
@@ -14,23 +14,19 @@ export default function CountUp({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const motionValue = useMotionValue(0);
-  const springValue = useSpring(motionValue, {
-    damping: 30,
-    stiffness: 60,
-  });
-  const [display, setDisplay] = useState(0);
+  // Starts at the real number so the server-rendered page never reads "0".
+  const [display, setDisplay] = useState(value);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    if (isInView) motionValue.set(value);
-  }, [isInView, value, motionValue]);
-
-  useEffect(() => {
-    const unsubscribe = springValue.on("change", (v) => {
-      setDisplay(Math.round(v));
+    if (!isInView || reduceMotion) return;
+    const count = animate(0, value, {
+      duration: 1.6,
+      ease: "easeOut",
+      onUpdate: (v) => setDisplay(Math.round(v)),
     });
-    return unsubscribe;
-  }, [springValue]);
+    return () => count.stop();
+  }, [isInView, reduceMotion, value]);
 
   return (
     <span ref={ref} className={className} style={{ fontVariantNumeric: "tabular-nums" }}>
