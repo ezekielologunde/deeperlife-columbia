@@ -1,6 +1,4 @@
-// Temporary: switch to deepercolumbia@gmail.com (here and in wrangler.jsonc)
-// once that address is verified in Cloudflare.
-export const CHURCH_INBOX = "ologundeomotola@gmail.com";
+export const CHURCH_INBOX = "deepercolumbia@gmail.com";
 export const MAIL_FROM = { email: "website@deeperlifecolumbia.org", name: "Church website" };
 const ADMIN_URL = "https://deeperlifecolumbia.org/admin";
 
